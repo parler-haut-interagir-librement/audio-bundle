@@ -1,8 +1,24 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/audio-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.3-alpha - 2026-12-01
+
+### Changed
+
+- The development requirements accept `phil/media-bundle` 0.3, the minor version of its main branch and no earlier one,
+  so that the package installs on its own beside that bundle.
+
+### Security
+
+- Requires `phil/audio` 0.1.1-alpha, which no longer accepts the vulnerable versions of its own dependencies; earlier
+  versions are no longer accepted.
+- Requires `phil/timed-text` 0.1.2-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
 
 ## 0.1.2-alpha - 2026-11-25
 
@@ -18,7 +34,7 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 ### Fixed
 
 - The compiler pass that removes Messenger handlers runs before the one of
-  `symfony/messenger`, which Symfony 8.2.0-RC1 registers in its own bundle at the default priority: the container no
+  `symfony/messenger`, which Symfony 8.2 registers in its own bundle at the default priority: the container no
   longer fails to build with a handler locator that names a removed service.
 
 ## 0.1.1-alpha - 2026-11-18

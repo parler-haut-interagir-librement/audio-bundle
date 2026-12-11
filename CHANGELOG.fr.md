@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=742f9acbea60cabb3f377843f5f11ea5304fde0aca630db67aa2fb9dc9a9a358 -->
+<!-- phil-dev source-sha256=6ccd68d8ebeb62952c77ad784f46869d0436b3d167ea80c6347ab1943fbf57c1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,21 @@ Tous les changements notables de `phil/audio-bundle` sont consignés dans ce fic
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.4-alpha - 2026-12-11
 
-La prochaine version est la 0.1.3-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-twig-component`), pour son durcissement des requêtes auxquelles les composants
+  répondent ; les versions antérieures ne sont plus acceptées.
+
+### Modifié
+
+- Les prérequis de développement prennent `phil/url` 0.1.6-alpha, publiée en même temps que cette version ; les versions
+  antérieures ne sont plus acceptées.
+- Les dépendances de développement acceptent `phil/media-bundle` 0.5, la version mineure de sa branche principale, en
+  plus de la 0.4.
+
+## 0.1.3-alpha - 2026-12-01
 
 ### Modifié
 

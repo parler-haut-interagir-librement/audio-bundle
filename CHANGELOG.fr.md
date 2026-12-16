@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6ccd68d8ebeb62952c77ad784f46869d0436b3d167ea80c6347ab1943fbf57c1 -->
+<!-- phil-dev source-sha256=6e9450b22ed3adbf1e00d3f7fc1b31d896e8a875647efcac8c5eae72e70844f4 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/audio-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.5-alpha - 2026-12-16
+
+### Sécurité
+
+- `TranscodeAudioHandler` écrit chaque version dans un répertoire à elle, créé pour la tâche dans `temporary_directory`
+  et ouvert à son propriétaire seul (mode 0700), supprimé avec la version quoi qu'il arrive. Avant, la version était un
+  fichier de `temporary_directory` même, créé par ffmpeg avec le mode du masque (*umask*), et un autre compte local
+  pouvait lire un enregistrement privé pendant son transcodage. Cela vaut quelle que soit la version de `phil/audio` ;
+  avec `phil/audio` 0.2.0-alpha, le fichier est en outre lisible par son propriétaire seul, comme les échantillons d'une
+  forme d'onde. Un répertoire qui ne peut être créé échoue comme toute erreur, sous la stratégie de nouvel essai du
+  transport.
+- Exige `phil/audio` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/media-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.4 et de la 0.5.
+- Les dépendances de développement prennent `phil/url` 0.2, la version mineure publiée le 2026-12-15, et aucune plus
+  ancienne.
 
 ## 0.1.4-alpha - 2026-12-11
 

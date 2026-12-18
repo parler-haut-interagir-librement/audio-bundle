@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9b117495974656d5c9fdf962777e507e33d2a17c6df00a994eb68292a1e5630e -->
+<!-- phil-dev source-sha256=e2e0949093daa9d0120dcc35e35ee7f11acbf5c2d1d0e26b5b8971d09371a2a1 -->
 # Les tâches
 
 ## À partir d'un téléversement
@@ -39,12 +39,18 @@ compte local ne peut le lire. Un répertoire qui ne peut être créé échoue co
 nouvel essai du transport. Quoi qu'il arrive, la copie locale est libérée, et la version temporaire et son répertoire
 supprimés.
 
+Un fichier supprimé pendant que sa tâche tourne ne laisse rien derrière lui : une fois la version ou la forme d'onde
+conservée, la tâche demande `AudioFiles::exists()`, et quand le fichier n'est plus là, `RenditionStore::delete()`
+supprime tout ce qui était conservé pour lui.
+
 ## Avec phil/media-bundle
 
-`MediaLibraryAudioFiles` copie l'original d'un média dans un fichier temporaire nommé `phil-audio-source-<random>`,
-jamais d'après le nom que la personne a choisi au téléversement, dans `temporary_directory`. Le fichier est créé pour
-cette copie seule — un nom qui existe déjà, fichier ou lien, est refusé — et seul son propriétaire peut le lire. Une
-copie qui échoue est supprimée avant que l'erreur se propage, et `release()` ne supprime que les copies du bundle.
+`MediaLibraryAudioFiles` copie l'original d'un média dans un fichier temporaire, `phil-audio-source-<aléatoire>/source`,
+jamais nommé d'après ce que la personne a choisi au téléversement, dans `temporary_directory`. Le fichier et son
+répertoire sont créés pour cette copie seule — un nom qui existe déjà, fichier ou lien, est refusé —, le répertoire
+ouvert à son seul propriétaire (mode 0700) dès qu'il existe, pour qu'aucun autre compte local ne puisse ouvrir le
+fichier avant qu'il soit lui aussi resserré à son propriétaire. Une copie qui échoue est supprimée avec son répertoire
+avant que l'erreur se propage, et `release()` ne supprime qu'un chemin de cette forme exacte, puis son répertoire.
 
 L'original est lu en flux dans le fichier, par morceaux, par `MediaLibrary::readOriginal()`, que phil/media-bundle a
 depuis la 0.1.1 (les versions plus anciennes sont en conflit avec le bundle) : avec un stockage qui lit en flux, comme
@@ -56,7 +62,9 @@ quel.
 
 `MediaStorageRenditions` écrit, sous `<prefix>/<medium>/` : `<rendition>.<ext>`, `<rendition>-excerpt.<ext>` et
 `peaks.json`. Un identifiant ou un nom de version ne contient que des lettres, des chiffres, `_` et `-`, de sorte
-qu'aucune clé ne sort de son dossier. `peaks($mediaId)` relit la forme d'onde pour le lecteur.
+qu'aucune clé ne sort de son dossier. `peaks($mediaId)` relit la forme d'onde pour le lecteur, et `delete($mediaId)`
+supprime le dossier du média. Avec phil/media-bundle 0.7 ou plus récent, `MediaLibrary::delete()` l'appelle par
+`MediaRenditions`, une fois l'enregistrement du média disparu.
 
 ## Servir les versions
 

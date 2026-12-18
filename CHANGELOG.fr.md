@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6e9450b22ed3adbf1e00d3f7fc1b31d896e8a875647efcac8c5eae72e70844f4 -->
+<!-- phil-dev source-sha256=96296d875bd739ba23a5ac769bc798bbcd710b9a5221785e7799859c0da41726 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `phil/audio-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `MediaRenditions`, étiqueté `phil_media.derived_files` quand phil/media-bundle 0.7 ou plus récent est installé :
+  supprimer un média supprime ses versions et sa forme d'onde par le `RenditionStore`, celui de l'application compris.
+
+### Sécurité
+
+- Les versions et la forme d'onde d'un fichier audio ne lui survivent plus : phil/media-bundle 0.7 les supprime avec le
+  média, et une tâche qui en a conservé une pendant la suppression du fichier supprime tout ce qui était conservé pour
+  lui dès qu'elle voit le fichier disparu. Avant, elles restaient dans le stockage sous `audio/<medium>/`,
+  enregistrements privés compris.
+- `MediaLibraryAudioFiles::localCopy()` crée la copie locale d'un média dans un répertoire à elle, créé pour la copie
+  dans `temporary_directory` et ouvert à son seul propriétaire (mode 0700), supprimé avec la copie à sa libération ou
+  quand la copie échoue. Avant, la copie était un fichier de `temporary_directory` même, né au mode du masque (*umask*)
+  un instant avant son `chmod()` en 0600 : un autre compte local pouvait l'ouvrir à ce moment et lire l'enregistrement
+  privé à mesure qu'il était écrit. Le chemin d'une copie est maintenant `phil-audio-source-<aléatoire>/source`, et
+  `release()` ne supprime qu'un chemin de cette forme exacte.
+
+### Modifié
+
+- `RenditionStore` a `delete(string $mediaId)`, qui supprime chaque version, extrait et forme d'onde conservés pour un
+  fichier, et `AudioFiles` a `exists(string $mediaId)`, qui dit si le fichier est toujours là : un stockage ou une
+  source de fichiers propre à l'application les implémente.
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+- Les dépendances de développement acceptent `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi
+  que 0.2.
 
 ## 0.1.5-alpha - 2026-12-16
 

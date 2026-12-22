@@ -6,6 +6,24 @@ All notable changes to `phil/audio-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/media-bundle` 0.7, the minor version published on 2026-12-18, and no earlier
+  one.
+
+### Removed
+
+- The Shadcn kit is no longer offered for the player's Button: `phil/ux-kit-shadcn` is abandoned, and the player draws
+  with `phil/ux-kit-bundle` only.
+
+### Security
+
+- Refuses `twig/twig` before 3.32.1 when installed: the security release of Twig of 2026-12-21 fixes the advisories on
+  the earlier versions, which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`,
+  `CVE-2026-156285` and `CVE-2026-156286`.
+
 ## 0.2.0-alpha - 2026-12-18
 
 ### Added

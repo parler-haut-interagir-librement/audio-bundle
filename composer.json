@@ -29,7 +29,7 @@
         "symfony/messenger": "^8.2"
     },
     "require-dev": {
-        "phil/media-bundle": "^0.4@dev || ^0.5@dev || ^0.6@dev",
+        "phil/media-bundle": "^0.7@dev",
         "phil/url": "^0.2@dev || ^0.3@dev",
         "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
@@ -43,10 +43,11 @@
         "symfony/twig-bundle": "^8.2",
         "symfony/ux-twig-component": "^3.9.1",
         "symfony/yaml": "^8.2",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "conflict": {
-        "phil/media-bundle": "<0.1.1"
+        "phil/media-bundle": "<0.1.1",
+        "twig/twig": "<3.32.1"
     },
     "suggest": {
         "phil/media-bundle": "For uploads, and the local copies and storage of the jobs, the originals streamed into the copies (0.1.1 or later)",
@@ -67,7 +68,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }

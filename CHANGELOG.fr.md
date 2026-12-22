@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=96296d875bd739ba23a5ac769bc798bbcd710b9a5221785e7799859c0da41726 -->
+<!-- phil-dev source-sha256=1f42821918b2b8da796c5344636d0fbd3e702aba1c7474fc9a75517a244812e3 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/audio-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/media-bundle` 0.7, la version mineure publiée le 2026-12-18, et aucune
+  plus ancienne.
+
+### Retiré
+
+- Le kit Shadcn n'est plus proposé pour le Button du lecteur : `phil/ux-kit-shadcn` est abandonné, et le lecteur se
+  dessine avec `phil/ux-kit-bundle` seul.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.0-alpha - 2026-12-18
 

@@ -6,6 +6,19 @@ All notable changes to `phil/audio-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-26
+
+### Changed
+
+- Requires `phil/audio` 0.2.2-alpha; earlier versions are no longer accepted.
+
+### Security
+
+- Refuses `phil/media-bundle` before 0.8.0-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+- Requires `phil/timed-text` 0.1.4-alpha, its latest security release, at least; earlier versions are no longer
+  accepted.
+
 ## 0.3.0-alpha - 2026-12-22
 
 ### Changed
